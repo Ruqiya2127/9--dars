@@ -1,0 +1,79 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phone Store</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="container">
+        <h1>📱 Phone Store</h1>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <h2>Telefonlar</h2>
+        <p>O'zingizga kerakli telefonni tanlang</p>
+    </section>
+
+    {% for category in categories %}
+
+        <section class="category">
+            <h2>{{ category.name }}</h2>
+
+            <div class="phone-grid">
+
+                {% for phone in category.phones.all %}
+
+                    <div class="phone-card">
+
+                        <div class="phone-info">
+                            <h3>{{ phone.name }}</h3>
+
+                            <p class="price">
+                                {{ phone.price }} so'm
+                            </p>
+
+                            <p>
+                                {{ phone.description|truncatewords:15 }}
+                            </p>
+                        </div>
+
+                        <a href="{% url 'detail' phone.id %}"
+                           class="btn">
+                            Batafsil
+                        </a>
+
+                    </div>
+
+                {% empty %}
+
+                    <p>Bu kategoriyada telefon yo'q.</p>
+
+                {% endfor %}
+
+            </div>
+        </section>
+
+    {% empty %}
+
+        <div class="empty">
+            <h3>Kategoriyalar mavjud emas</h3>
+        </div>
+
+    {% endfor %}
+
+</main>
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

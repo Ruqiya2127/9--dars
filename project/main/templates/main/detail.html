@@ -1,0 +1,99 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ phone.name }}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container">
+        <h1>📱 Phone Store</h1>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="detail-card">
+
+        <a href="{% url 'home' %}" class="back">
+            ← Orqaga
+        </a>
+
+        <h2>{{ phone.name }}</h2>
+
+        <div class="phone-detail">
+
+            <p>
+                <strong>Kategoriya:</strong>
+                {{ phone.category.name }}
+            </p>
+
+            <p class="detail-price">
+                {{ phone.price }} so'm
+            </p>
+
+            <p>
+                {{ phone.description }}
+            </p>
+
+        </div>
+
+        <div class="actions">
+
+            <a href="{% url 'update_comment' phone.id %}"
+               class="btn edit-btn">
+                Tahrirlash
+            </a>
+
+            <a href="{% url 'delete_comment' phone.id %}"
+               class="btn delete-btn">
+                O'chirish
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <section class="comments">
+
+        <h2>💬 Commentlar</h2>
+
+        {% for comment in phone.comments.all %}
+
+            <div class="comment">
+
+                <div class="comment-header">
+                    <strong>{{ comment.name }}</strong>
+
+                    <span>
+                        {{ comment.created_at|date:"d.m.Y H:i" }}
+                    </span>
+                </div>
+
+                <p>{{ comment.text }}</p>
+
+            </div>
+
+        {% empty %}
+
+            <p>Hozircha commentlar yo'q.</p>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

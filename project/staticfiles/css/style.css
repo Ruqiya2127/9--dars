@@ -1,0 +1,325 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+
+/* NAVBAR */
+
+.navbar {
+    background: #111827;
+    color: white;
+    padding: 20px 0;
+}
+
+.navbar h1 {
+    font-size: 25px;
+}
+
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    padding: 50px 30px;
+    margin: 30px 0;
+    border-radius: 15px;
+}
+
+.hero h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+
+/* CATEGORY */
+
+.category {
+    margin-bottom: 40px;
+}
+
+.category h2 {
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+
+/* PHONE GRID */
+
+.phone-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+
+/* PHONE CARD */
+
+.phone-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.phone-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.phone-card h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.price,
+.detail-price {
+    color: #2563eb;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+
+/* BUTTON */
+
+.btn {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+
+/* DETAIL */
+
+.detail-card {
+    background: white;
+    margin: 40px 0;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.back {
+    color: #2563eb;
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.detail-card h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.phone-detail {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.actions {
+    margin-top: 25px;
+    display: flex;
+    gap: 10px;
+}
+
+
+/* COMMENTS */
+
+.comments {
+    margin-bottom: 50px;
+}
+
+.comments h2 {
+    margin-bottom: 20px;
+}
+
+.comment {
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border-left: 4px solid #2563eb;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.comment-header span {
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* FORM */
+
+.form-card {
+    max-width: 650px;
+    margin: 50px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.form-card h2 {
+    margin-bottom: 25px;
+}
+
+form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+form input,
+form select,
+form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+form textarea {
+    resize: vertical;
+}
+
+
+/* FORM ACTIONS */
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+
+/* DELETE */
+
+.delete-card {
+    max-width: 550px;
+    margin: 100px auto;
+    background: white;
+    padding: 40px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+}
+
+.warning-icon {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.delete-card h2 {
+    margin-bottom: 15px;
+}
+
+.warning-text {
+    color: #dc2626;
+    margin-top: 10px;
+}
+
+.delete-btn {
+    background: #dc2626;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
+
+.edit-btn {
+    background: #f59e0b;
+}
+
+.edit-btn:hover {
+    background: #d97706;
+}
+
+.cancel-btn {
+    background: #6b7280;
+}
+
+.cancel-btn:hover {
+    background: #4b5563;
+}
+
+
+/* EMPTY */
+
+.empty {
+    text-align: center;
+    padding: 50px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    .detail-card {
+        padding: 20px;
+    }
+
+    .comment-header {
+        flex-direction: column;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+}

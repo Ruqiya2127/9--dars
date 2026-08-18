@@ -1,0 +1,72 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Telefonni o'chirish</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container">
+        <h1>📱 Phone Store</h1>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="delete-card">
+
+        <div class="warning-icon">
+            ⚠️
+        </div>
+
+        <h2>Telefonni o'chirish</h2>
+
+        <p>
+            Rostdan ham
+            <strong>{{ phone.name }}</strong>
+            telefonini o'chirmoqchimisiz?
+        </p>
+
+        <p class="warning-text">
+            Bu amalni qaytarib bo'lmaydi.
+        </p>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-actions">
+
+                <button
+                    type="submit"
+                    class="btn delete-btn">
+                    Ha, o'chirish
+                </button>
+
+                <a
+                    href="{% url 'detail' phone.id %}"
+                    class="btn cancel-btn">
+                    Bekor qilish
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

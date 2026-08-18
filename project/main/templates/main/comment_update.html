@@ -1,0 +1,117 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Telefonni tahrirlash</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container">
+        <h1>📱 Phone Store</h1>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="form-card">
+
+        <h2>Telefonni tahrirlash</h2>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label for="name">
+                Telefon nomi
+            </label>
+
+            <input
+                type="text"
+                id="name"
+                name="name"
+                value="{{ phone.name }}"
+                required
+            >
+
+
+            <label for="category">
+                Kategoriya
+            </label>
+
+            <select id="category" name="category" required>
+
+                {% for category in categories %}
+
+                    <option
+                        value="{{ category.id }}"
+                        {% if phone.category.id == category.id %}
+                            selected
+                        {% endif %}
+                    >
+                        {{ category.name }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <label for="price">
+                Narxi
+            </label>
+
+            <input
+                type="number"
+                id="price"
+                name="price"
+                value="{{ phone.price }}"
+                step="0.01"
+                required
+            >
+
+
+            <label for="description">
+                Tavsif
+            </label>
+
+            <textarea
+                id="description"
+                name="description"
+                rows="6"
+            >{{ phone.description }}</textarea>
+
+
+            <div class="form-actions">
+
+                <button
+                    type="submit"
+                    class="btn">
+                    Saqlash
+                </button>
+
+                <a
+                    href="{% url 'detail' phone.id %}"
+                    class="btn cancel-btn">
+                    Bekor qilish
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>
